@@ -41,9 +41,9 @@ function App() {
     }
   };
 
-  // İŞTE BÜYÜK FİNAL: Rust Backend'e Veri Gönderen Fonksiyon
+  //  Rust Backend'e Veri Gönderen Fonksiyon
   const handlePayment = async () => {
-    // 1. Alanların dolu olduğunu kontrol et
+    
     if (!userAddress || !receiver || !amount) {
       alert("Lütfen cüzdanınızı bağlayın ve tüm alanları (Alıcı, Miktar) doldurun.");
       return;
@@ -60,11 +60,11 @@ function App() {
       });
 
       // 3. İşlem başarılıysa kullanıcıya haber ver ve miktarı sıfırla
-      alert("Harika! Ödeme başarıyla Stellar Test Ağına kaydedildi. ✅");
+      alert("Harika! Ödeme başarıyla gerçekleşti. ✅");
       setAmount('');
       
     } catch (error) {
-      // Hata durumunda konsola yazdır (Freighter'dan red yemiş olabiliriz)
+      // Hata durumunda konsola yazdır 
       console.error("İşlem başarısız:", error);
       alert("İşlem sırasında bir hata oluştu. Lütfen konsolu kontrol edin.");
     }
@@ -90,7 +90,7 @@ function App() {
       <main className="main-content">
         <div className="glass-panel">
           <h2>Ödeme Portalı</h2>
-          <p>Güvenli ve merkeziyetsiz işlem ağınıza hoş geldiniz.</p>
+          <p>Güvenli ödeme ağına hoş geldiniz.</p>
           
           <div className="payment-form">
             <input
