@@ -1,6 +1,6 @@
 # P A I E M E N T 
 
-> Güvenli, Merkeziyetsiz ve Minimalist Ödeme Ağı.
+> Güvenli Ödeme Ağı.
 
 PAIEMENT, Stellar Test Ağı (Testnet) üzerinde çalışan, yüksek kaliteli ve minimalist bir tasarıma sahip uçtan uca (full-stack) merkeziyetsiz bir uygulamadır (dApp). Bu proje, kullanıcılara Freighter cüzdanları aracılığıyla güvenli, hızlı ve gerçek zamanlı takip edilebilir bir kripto ödeme deneyimi sunmak için geliştirilmiştir.
 
