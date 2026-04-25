@@ -1,0 +1,155 @@
+/* Genel Ayarlar ve Sıfırlama */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background-color: #fcfcfc;
+  color: #000000;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Üst Menü (Header) */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 4rem;
+  background-color: #ffffff;
+  border-bottom: 1px solid #eeeeee;
+}
+
+/* Lüks Tipografi: Logo */
+.logo {
+  font-family: 'Didot', 'Bodoni MT', 'Times New Roman', serif;
+  font-size: 1.8rem;
+  letter-spacing: 0.3em;
+  font-weight: normal;
+  text-transform: uppercase;
+}
+
+/* Cüzdan Bağlama Butonu */
+.connect-btn {
+  background-color: #000000;
+  color: #ffffff;
+  border: 1px solid #000000;
+  padding: 0.8rem 1.8rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.connect-btn:hover {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+/* Bağlı Cüzdan Adresi (Rozet) */
+.address-badge {
+  display: inline-block;
+  padding: 0.8rem 1.8rem;
+  border: 1px solid #000000;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: #555555;
+  background-color: #ffffff;
+}
+
+/* Ana İçerik Alanı */
+.main-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+}
+
+/* Merkezi Cam/Kart Paneli */
+.glass-panel {
+  background: #ffffff;
+  padding: 5rem 4rem;
+  border: 1px solid #eaeaea;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.03);
+  text-align: center;
+  max-width: 600px;
+  width: 100%;
+}
+
+.glass-panel h2 {
+  font-family: 'Didot', 'Bodoni MT', 'Times New Roman', serif;
+  font-size: 2.2rem;
+  margin-bottom: 1rem;
+  font-weight: normal;
+  letter-spacing: 0.05em;
+}
+
+.glass-panel p {
+  color: #777777;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+}
+/* Ödeme Formu Tasarımı */
+.payment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.lumiere-input {
+  width: 100%;
+  padding: 1rem 0.5rem;
+  border: none;
+  border-bottom: 1px solid #cccccc;
+  background: transparent;
+  font-size: 1rem;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  outline: none;
+  transition: border-color 0.3s ease;
+}
+
+.lumiere-input::placeholder {
+  color: #aaaaaa;
+  letter-spacing: 0.05em;
+}
+
+.lumiere-input:focus {
+  border-bottom: 1px solid #000000;
+}
+
+.submit-btn {
+  background-color: #000000;
+  color: #ffffff;
+  border: 1px solid #000000;
+  padding: 1rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.submit-btn:hover {
+  background-color: #ffffff;
+  color: #000000;
+}
+/* Ödeme Formu Tasarımı */
+.payment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}

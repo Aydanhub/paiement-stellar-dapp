@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fulcrum | Decentralized Infrastructure</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap');
+
+    :root {
+      --bg-dark: #0a0e17;
+      --card-bg: #1e2532;
+      --inner-bg: #141923;
+      --border-color: #2b3547;
+      --accent-cyan: #00f2fe;
+      --accent-blue: #4facfe;
+      --text-main: #f8fafc;
+      --text-muted: #8b9bb4;
+      --danger: #ef4444;
+      --success: #10b981;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(0, 242, 254, 0.05), transparent 25%),
+        radial-gradient(circle at 85% 30%, rgba(79, 172, 254, 0.05), transparent 25%);
+      color: var(--text-main);
+      margin: 0; padding: 0;
+      min-height: 100vh;
+    }
+
+    /* --- HEADER --- */
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 40px; background: rgba(20, 25, 35, 0.8);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--border-color);
+    }
+
+    .brand { display: flex; align-items: center; gap: 15px; }
+    .brand-icon { font-size: 28px; color: var(--accent-cyan); text-shadow: 0 0 15px rgba(0, 242, 254, 0.5); }
+    .brand h1 { margin: 0; font-size: 22px; font-weight: 700; color: white; letter-spacing: 0.5px; }
+    .brand p { margin: 2px 0 0 0; font-size: 10px; color: var(--accent-blue); text-transform: uppercase; letter-spacing: 1.5px;}
+
+    .btn-connect {
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+      border: none; color: #000; padding: 10px 20px; border-radius: 8px;
+      font-weight: 700; cursor: pointer; transition: all 0.3s;
+    }
+
+    /* --- TABS --- */
+    nav.tabs { display: flex; gap: 20px; padding: 20px 40px 0; border-bottom: 1px solid var(--border-color); }
+    .tab-btn {
+      background: transparent; border: none; color: var(--text-muted);
+      padding: 12px 0; font-size: 13px; font-weight: 600; cursor: pointer;
+      border-bottom: 2px solid transparent; text-transform: uppercase; letter-spacing: 0.5px;
+    }
+    .tab-btn.active { color: var(--accent-cyan); border-bottom-color: var(--accent-cyan); }
+
+    /* --- MAIN CONTENT --- */
+    .main-content { padding: 40px; max-width: 1200px; margin: 0 auto; }
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn 0.4s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* --- COMMAND NODE (DASHBOARD) --- */
+    .dashboard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    
+    .account-panel, .status-panel-card {
+      background: var(--card-bg); border-radius: 12px; padding: 30px;
+      border: 1px solid var(--border-color);
+    }
+
+    .account-panel h2, .status-panel-card h2 { margin: 0 0 5px 0; font-size: 18px; color: white; }
+    .account-panel p.sub, .status-panel-card p.sub { font-size: 12px; color: var(--text-muted); margin: 0 0 25px 0; }
+
+    .inner-box {
+      background: var(--inner-bg); border-radius: 8px; padding: 15px;
+      margin-bottom: 15px; border: 1px solid rgba(255,255,255,0.02);
+    }
+    .inner-box label { display: block; font-size: 10px; color: var(--text-muted); text-transform: uppercase; margin-bottom: 10px; font-weight: 600; letter-spacing: 0.5px;}
+
+    .address-row { display: flex; justify-content: space-between; align-items: center; background: #0d111a; padding: 10px 15px; border-radius: 6px; border: 1px solid var(--border-color); }
+    .address-row span { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-main); }
+    .copy-btn { background: var(--inner-bg); border: 1px solid var(--border-color); color: var(--text-muted); width: 28px; height: 28px; border-radius: 4px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+    .status-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+    .status-item { background: var(--inner-bg); border: 1px solid var(--border-color); padding: 12px 15px; border-radius: 8px; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 13px;}
+
+    /* --- ALGORITHM HUB (YENİ LİSTE GÖRÜNÜMÜ) --- */
+    .hub-list { 
+      display: flex; 
+      flex-direction: column; 
+      gap: 20px; 
+    }
+    
+    .market-card {
+      background: var(--card-bg); 
+      border: 1px solid var(--border-color); 
+      border-radius: 12px;
+      padding: 25px 30px; 
+      display: flex; 
+      flex-direction: row; /* Yan yana hizalama */
+      justify-content: space-between; 
+      align-items: center;
+      transition: all 0.3s ease;
+    }
+    
+    .market-card:hover { 
+      border-color: var(--accent-blue); 
+      transform: translateX(5px); /* Kart yukarı değil, hafifçe sağa kaysın (liste efekti) */
+      background: #222a38;
+    }
+
+    /* Sol Kısım: Yazı ve Açıklama */
+    .item-info { flex: 1; padding-right: 40px; }
+    .item-info h3 { 
+      color: white; 
+      font-size: 16px; 
+      margin: 0 0 10px 0; 
+      display: flex; 
+      align-items: center; 
+      gap: 12px; 
+    }
+    .item-info p { font-size: 13px; color: var(--text-muted); line-height: 1.5; margin: 0 0 15px 0; }
+    
+    /* Sağ Kısım: Fiyat ve Buton */
+    .item-action { 
+      width: 220px; 
+      display: flex; 
+      flex-direction: column; 
+      gap: 12px; 
+      flex-shrink: 0; 
+    }
+
+    /* Rozet (Düzeltildi ve Başlığın Yanına Alındı) */
+    .badge-owned {
+      background: var(--accent-cyan); 
+      color: #000; 
+      font-size: 10px; 
+      font-weight: 800; 
+      padding: 4px 8px; 
+      border-radius: 6px; 
+      letter-spacing: 0.5px;
+    }
+
+    .price-box { background: var(--inner-bg); padding: 15px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; border: 1px solid var(--border-color); }
+    .price-label { font-size: 10px; color: var(--text-muted); font-weight: 600; letter-spacing: 1px; }
+    .price-value { font-size: 18px; font-weight: 700; color: var(--accent-cyan); }
+    
+    .seller-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-muted); }
+    
+    .btn-buy { background: transparent; border: 1px solid var(--accent-blue); color: var(--accent-blue); width: 100%; padding: 12px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.2s;}
+    .btn-buy:hover { background: rgba(79, 172, 254, 0.1); }
+    .btn-owned { background: var(--inner-bg); border: 1px solid var(--border-color); color: var(--text-muted); width: 100%; padding: 12px; border-radius: 8px; font-weight: 600; cursor: not-allowed; }
+    
+    /* --- ASSET CONTROLLER --- */
+    .input-field {
+      width: 100%; background: var(--inner-bg); border: 1px solid var(--border-color);
+      padding: 12px; border-radius: 6px; color: white; font-family: 'Inter', sans-serif;
+      margin-bottom: 15px; box-sizing: border-box; font-size: 13px;
+    }
+    .input-field:focus { outline: none; border-color: var(--accent-cyan); }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon">⬢</div>
+      <div>
+        <h1>Fulcrum</h1>
+        <p>Decentralized Infrastructure</p>
+      </div>
+    </div>
+    <div>
+      <span id="header-status" style="font-size: 12px; color: var(--text-muted); margin-right: 15px;">Disconnected</span>
+      <button class="btn-connect" id="connect-btn">Connect Wallet</button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-target="dashboard">Command Node</button>
+    <button class="tab-btn" data-target="hub">Algorithm Hub</button>
+    <button class="tab-btn" data-target="manager">Asset Controller</button>
+  </nav>
+
+  <main class="main-content">
+    
+    <div id="dashboard" class="view active">
+      <div class="dashboard-grid">
+        <div class="account-panel">
+          <h2>Account</h2>
+          <p class="sub">Fulcrum wallet details</p>
+          <div class="inner-box">
+            <label>CONNECTED WALLET ADDRESS</label>
+            <div class="address-row">
+              <span id="display-address" style="color: var(--text-muted);">Not connected</span>
+              <button class="copy-btn">📋</button>
+            </div>
+          </div>
+          <div class="inner-box">
+            <label>ASSET HOLDINGS</label>
+            <div style="text-align: center; padding: 30px 0 10px;">
+              <div style="font-size: 32px; margin-bottom: 10px;">💳</div>
+              <div id="balance-display" style="font-size: 14px; color: var(--text-muted);">No balances loaded yet</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="status-panel-card">
+          <h2>Fulcrum Status</h2>
+          <p class="sub">Fulcrum measures the system status.</p>
+          <div class="status-grid">
+            <div class="status-item"><span style="color: var(--accent-cyan)">✔</span> SDK</div>
+            <div class="status-item"><span style="color: var(--danger)" id="server-check">✖</span> Server</div>
+            <div class="status-item"><span style="color: var(--danger)" id="asset-check">✖</span> Asset</div>
+            <div class="status-item"><span style="color: var(--danger)" id="ready-check">✖</span> Ready</div>
+          </div>
+          <div style="text-align: center; margin-top: 50px; opacity: 0.6;">
+            <div style="font-size: 40px; color: var(--accent-blue); line-height: 1;">⬢<br>⬢ ⬢</div>
+            <p style="font-size: 10px; color: var(--accent-blue); letter-spacing: 2px; text-transform: uppercase; margin-top: 15px;">Testnet Synchronized</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+    <div id="hub" class="view">
+      <div class="hub-list">
+        
+        <div class="market-card">
+          <div class="item-info">
+            <h3>Enterprise Neural NLP Engine (v2.0)</h3>
+            <p>Pre-trained natural language processing model for commercial use. Token ownership grants perpetual access to model weights.</p>
+            <div class="seller-row">
+              <span>Seller:</span> <span style="font-family: monospace; color: var(--text-main);">GA4P...R32Y</span>
+            </div>
+          </div>
+          <div class="item-action">
+            <div class="price-box">
+              <span class="price-label">PRICE</span>
+              <span class="price-value">110.00 XLM</span>
+            </div>
+            <button class="btn-buy action-buy">Buy Access</button>
+          </div>
+        </div>
+
+        <div class="market-card">
+          <div class="item-info">
+            <h3>Predictive Market Algorithm (Python)</h3>
+            <p>High-frequency algorithmic trading script. Includes proprietary data pipelines, backtesting history, and full IP rights.</p>
+            <div class="seller-row">
+              <span>Seller:</span> <span style="font-family: monospace; color: var(--text-main);">GB5Q...S43Z</span>
+            </div>
+          </div>
+          <div class="item-action">
+            <div class="price-box">
+              <span class="price-label">PRICE</span>
+              <span class="price-value">45.50 XLM</span>
+            </div>
+            <button class="btn-buy action-buy">Buy Access</button>
+          </div>
+        </div>
+
+        <div class="market-card" style="border-left: 4px solid var(--accent-cyan);">
+          <div class="item-info">
+            <h3>Automated Asset & File Organizer <span class="badge-owned">YOUR ASSET</span></h3>
+            <p>Intelligent Python script for classifying and structuring large-scale unstructured data by extension and metadata.</p>
+            <div class="seller-row">
+              <span>Seller:</span> <span style="font-family: monospace; color: var(--text-main);">GDX3...4ZAM</span>
+            </div>
+          </div>
+          <div class="item-action">
+            <div class="price-box">
+              <span class="price-label">PRICE</span>
+              <span class="price-value">23.00 XLM</span>
+            </div>
+            <button class="btn-owned">Listed by You</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+
+    <div id="manager" class="view">
+      <div class="dashboard-grid">
+        <div class="account-panel">
+          <h2 style="margin-bottom: 20px;">Target Asset</h2>
+          <label style="font-size: 10px; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 8px;">ASSET IDENTIFIER (CODE)</label>
+          <input type="text" id="update-asset-code" class="input-field" placeholder="FULCRUM_TKN" style="font-family: 'JetBrains Mono', monospace; color: var(--accent-cyan);">
+          
+          <label style="font-size: 10px; font-weight: 600; color: var(--text-muted); display: block; margin-bottom: 8px;">TARGET VERSION TAG</label>
+          <input type="text" id="update-version" class="input-field" placeholder="v2.1.0" style="font-family: 'JetBrains Mono', monospace;">
+        </div>
+
+        <div class="status-panel-card" style="display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <h3 style="color: white; font-size: 16px; margin: 0 0 10px 0;">Transaction Payload</h3>
+            <textarea id="update-notes" class="input-field" rows="4" style="resize: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; background: #0d111a;" placeholder="{ 'commit': 'Fix core loop bug' }"></textarea>
+          </div>
+          <button class="btn-buy" id="btn-update-meta" style="background: rgba(239, 68, 68, 0.1); border-color: var(--danger); color: var(--danger);">Sign & Broadcast Transaction</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
