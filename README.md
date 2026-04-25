@@ -1,32 +1,39 @@
-# ⬢ Fulcrum 
+# P A I E M E N T 
 
-> A seamless, terminal-inspired decentralized application (dApp) built on the Stellar Network for tokenized code exchange and ledger management.
+> Güvenli, Merkeziyetsiz ve Minimalist Ödeme Ağı.
 
-Fulcrum is a Web3 interface where users can connect their wallets, trade tokenized algorithms, and broadcast metadata updates directly to the blockchain. All blockchain logic and transaction payloads are implemented using the native `@stellar/stellar-sdk`.
+PAIEMENT, Stellar Test Ağı (Testnet) üzerinde çalışan, yüksek kaliteli ve minimalist bir tasarıma sahip uçtan uca (full-stack) merkeziyetsiz bir uygulamadır (dApp). Bu proje, kullanıcılara Freighter cüzdanları aracılığıyla güvenli, hızlı ve gerçek zamanlı takip edilebilir bir kripto ödeme deneyimi sunmak için geliştirilmiştir.
 
-![Stellar](https://img.shields.io/badge/Stellar-Testnet-000000?style=for-the-badge&logo=stellar&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-Vanilla_JS-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![CSS3](https://img.shields.io/badge/Glassmorphism-UI-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+## 🌟 Öne Çıkan Özellikler
 
-## What's Fulcrum?
+* **Kusursuz Cüzdan Entegrasyonu:** Freighter eklentisi ile tek tıkla güvenli cüzdan bağlantısı (`@stellar/freighter-api`).
+* **Akıllı Sözleşme Altyapısı:** Arka planda **Rust** ve **Soroban** kullanılarak sıfırdan yazılmış, güvenli işlem (payment) mantığı.
+* **Gerçek Zamanlı Durum Takibi (Event Listener):** Blokzincire gönderilen işlemin onaylandığı anı yakalayan ve kullanıcıya şık bir bildirim sunan anlık veri senkronizasyonu.
+* **Gelişmiş Hata Yönetimi:** Geçersiz adres girişleri, yetersiz bakiye veya reddedilen işlemler için kullanıcı dostu uyarı mekanizmaları.
+* **TypeScript ile Tip Güvenliği:** `BigInt` ve `Number` dönüşümleriyle finansal verilerin blokzincire kusursuz aktarımı.
+* **Lüks ve Minimalist UI/UX:** Karmaşadan uzak, yüksek moda markalarının estetiğinden ilham alan "Cam Panel" (Glassmorphism) arayüz tasarımı.
 
-This is a functional Web3 payment and asset management dashboard. Perfect for demonstrating:
+## 🎥 Proje Demosu
 
-*  **Wallet Integration:** Securely connecting and funding accounts via Stellar Testnet Friendbot.
-*  **Real-time Transactions:** Deducting XLM balances and managing state during decentralized purchases.
-*  **Ledger Operations:** Broadcasting JSON metadata updates and version bumps to the blockchain.
-* **Advanced UI/UX:** A minimalist, cyber-node aesthetic designed for developers and system administrators.
+*(Buraya demo videonuzu sürükleyip bırakın)*
 
-##  Core Modules
+## 🛠️ Teknik Yığın (Tech Stack)
 
-* **Command Node:** The central dashboard tracking live XLM balances, wallet addresses, and network synchronization status.
-* **Algorithm Hub:** A decentralized marketplace to acquire pre-trained NLP models, trading scripts, and Python tools.
-* **Asset Controller:** A hacker-style dual-column terminal to generate signatures, write raw JSON metadata, and execute protocol updates.
+* **Backend / Smart Contract:** Rust, Soroban CLI
+* **Frontend:** React, TypeScript, Vite
+* **Web3 Entegrasyonu:** Stellar SDK, Freighter API
+* **Ağ:** Stellar Testnet
 
----
+## 🔗 Akıllı Sözleşme Bilgileri
 
-## 📸 Interface Previews
+Projenin kalbi olan ödeme sözleşmesi Stellar Testnet üzerinde kalıcı olarak dağıtılmıştır (deploy edilmiştir):
+* **Sözleşme ID:** `CBWZZ5KA525JHDXUCAFMJ3NH5FQA7FTVZ6D6SSUP6P33VRJUIMREM3I4`
 
+## 🚀 Kurulum ve Çalıştırma
 
+Projeyi kendi yerel ortamınızda test etmek için:
 
+1. Depoyu klonlayın:
+   ```bash
+   git clone [https://github.com/Aydanhub/paiement-stellar-dapp.git](https://github.com/Aydanhub/paiement-stellar-dapp.git)
 ---
