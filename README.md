@@ -11,11 +11,12 @@ PAIEMENT, Stellar Test Ağı (Testnet) üzerinde çalışan, yüksek kaliteli ve
 * **Gerçek Zamanlı Durum Takibi (Event Listener):** Blokzincire gönderilen işlemin onaylandığı anı yakalayan ve kullanıcıya şık bir bildirim sunan anlık veri senkronizasyonu.
 * **Gelişmiş Hata Yönetimi:** Geçersiz adres girişleri, yetersiz bakiye veya reddedilen işlemler için kullanıcı dostu uyarı mekanizmaları.
 * **TypeScript ile Tip Güvenliği:** `BigInt` ve `Number` dönüşümleriyle finansal verilerin blokzincire kusursuz aktarımı.
-* **Lüks ve Minimalist UI/UX:** Karmaşadan uzak, yüksek moda markalarının estetiğinden ilham alan "Cam Panel" (Glassmorphism) arayüz tasarımı.
 
 ## 🎥 Proje Demosu
 
-*(Buraya demo videonuzu sürükleyip bırakın)*
+https://github.com/user-attachments/assets/888f37e7-6dd1-4e56-9427-6154f55982ca
+
+
 
 ## 🛠️ Teknik Yığın (Tech Stack)
 
